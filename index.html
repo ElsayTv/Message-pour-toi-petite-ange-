@@ -7,24 +7,45 @@
 <title>Pour toi · 2027</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:linear-gradient(160deg,#0b0d24,#1d1442 55%,#3a1c4f) fixed;color:#fdf6ee;font-family:Georgia,serif;display:flex;justify-content:center;align-items:center;padding:24px 16px}
+html{background:#6d071a}
+body{min-height:100vh;background:linear-gradient(160deg,#4a0410,#6d071a 55%,#800a22);color:#fdf6ee;font-family:Georgia,serif;display:flex;justify-content:center;align-items:center;padding:24px 16px}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;width:100%;max-width:640px;text-align:center}
-h1{font-size:clamp(2rem,8vw,3rem);color:#ffd9a0;margin-bottom:12px;font-weight:400}
+h1{font-size:clamp(2rem,8vw,3rem);color:#ffb3c7;margin-bottom:12px;font-weight:400}
 p.sous{opacity:.85;line-height:1.5}
 #chrono{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:32px 0}
-#chrono div{background:rgba(255,255,255,.08);border:1px solid rgba(255,217,160,.25);border-radius:14px;padding:16px 4px}
+#chrono div{background:rgba(255,255,255,.08);border:1px solid rgba(255,179,199,.35);border-radius:14px;padding:16px 4px}
 #chrono b{display:block;font-size:clamp(1.6rem,8vw,2.6rem);font-variant-numeric:tabular-nums;font-weight:400}
 #chrono span{font-size:.75rem;opacity:.7}
-button{margin-top:28px;font:inherit;font-size:1.1rem;padding:14px 30px;border:0;border-radius:999px;background:#ffd9a0;color:#2a1438;cursor:pointer}
-#lettre{text-align:left;background:#fdf6ee;color:#33223d;border-radius:18px;padding:28px 22px;margin-top:24px;line-height:1.75;font-size:1.05rem;overflow-wrap:break-word;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+button{margin-top:28px;font:inherit;font-size:1.1rem;padding:14px 30px;border:0;border-radius:999px;background:#ffb3c7;color:#4a0719;cursor:pointer}
+#lettre{text-align:left;background:#fdf6ee;color:#4a0719;border-radius:18px;padding:28px 22px;margin-top:24px;line-height:1.75;font-size:1.05rem;overflow-wrap:break-word;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 #lettre p{margin-bottom:18px}
 #lettre p:last-child{margin:0;text-align:center}
+.ange{position:fixed;fill:#fdf6ee;opacity:.18;pointer-events:none;filter:drop-shadow(0 0 10px #ffb3c7);animation:vole 7s ease-in-out infinite alternate}
+.a1{width:min(70vw,460px);left:50%;margin-left:max(-35vw,-230px);top:2%}
+.a2{width:120px;left:-20px;top:42%;animation-delay:-2s}
+.a3{width:150px;right:-30px;top:64%;animation-delay:-4s}
+.a4{width:100px;left:14%;bottom:3%;animation-delay:-5s}
+@keyframes vole{to{transform:translateY(-18px)}}
+@media (prefers-reduced-motion:reduce){.ange{animation:none}}
+#pluie{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#pluie span{position:absolute;top:0;width:max-content;max-width:min(62vw,280px);text-align:center;color:#ffc9d8;opacity:.7;font-style:italic;font-size:.95rem;animation:tombe linear infinite}
+#pluie svg{width:54px;fill:#ffe3ea;display:block}
+@keyframes tombe{from{transform:translateY(-12vh) rotate(-5deg)}to{transform:translateY(112vh) rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){#pluie{display:none}}
+#attente,#pret,#message>h1{background:rgba(58,3,13,.88);border-radius:22px;padding:22px 14px}
+#chrono{margin-bottom:0}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <canvas id="ciel" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="aile"><path d="M98 62C78 18 44 8 8 16c10 6 14 10 16 16-8 0-13 1-18 4 12 3 19 7 23 13-7 2-11 5-14 10 12-1 21 2 27 7-5 3-8 7-9 12 22 4 48 0 65-16z"/></g></defs></svg>
+<svg class="ange a1" viewBox="0 0 200 120" aria-hidden="true"><use href="#aile"/><use href="#aile" transform="translate(200 0) scale(-1 1)"/><ellipse cx="100" cy="26" rx="20" ry="6" fill="none" stroke="#ffb3c7" stroke-width="3.5"/></svg>
+<svg class="ange a2" viewBox="0 0 200 120" aria-hidden="true"><use href="#aile"/><use href="#aile" transform="translate(200 0) scale(-1 1)"/><ellipse cx="100" cy="26" rx="20" ry="6" fill="none" stroke="#ffb3c7" stroke-width="3.5"/></svg>
+<svg class="ange a3" viewBox="0 0 200 120" aria-hidden="true"><use href="#aile"/><use href="#aile" transform="translate(200 0) scale(-1 1)"/><ellipse cx="100" cy="26" rx="20" ry="6" fill="none" stroke="#ffb3c7" stroke-width="3.5"/></svg>
+<svg class="ange a4" viewBox="0 0 200 120" aria-hidden="true"><use href="#aile"/><use href="#aile" transform="translate(200 0) scale(-1 1)"/><ellipse cx="100" cy="26" rx="20" ry="6" fill="none" stroke="#ffb3c7" stroke-width="3.5"/></svg>
+<div id="pluie" aria-hidden="true"></div>
 <main>
   <section id="attente">
     <h1>Un message t’attend ✨</h1>
@@ -37,12 +58,12 @@ button{margin-top:28px;font:inherit;font-size:1.1rem;padding:14px 30px;border:0;
     </div>
   </section>
   <section id="pret" hidden>
-    <h1>C’est l’heure 💌</h1>
-    <p class="sous">Ton message est débloqué.</p>
+    <h1>Voici ton message, mon ange 🪽</h1>
+    <p class="sous">C’est l’heure, il est débloqué 💌</p>
     <button id="ouvrir">Ouvrir mon message</button>
   </section>
   <section id="message" hidden>
-    <h1>Pour toi, mon ange</h1>
+    <h1>Voici ton message, mon ange 🤍</h1>
     <article id="lettre"></article>
   </section>
 </main>
@@ -68,6 +89,18 @@ $("ouvrir").onclick = () => {
   }
   $("pret").hidden = true; $("message").hidden = false; scrollTo(0,0);
 };
+const MOTS = ["Tu es mon ange 🤍", "Le bordeaux et le rose te vont si bien 🌹", "La fleur de lys, c’est ta fleur ⚜️", "Les sushis, ton repas préféré 🍣", "Le saumon mariné, tu adores ça", "Des lasagnes rien que pour toi", "Le Royale, ton gâteau chouchou 🍰", "Le fondant au chocolat et sa crème anglaise", "Un Virgin Sex on the Beach pour toi 🍹", "Un Ice Tea fruits rouges bien frais", "Tu aimes les animaux plus que tout 🐾", "Ma Belle, ton petit chat 🐱", "Les Legos, ton plaisir 🧱", "Ark et The Last Guardian, tes jeux 🎮", "Dragon, le film qui t’a marquée 🐉", "I Want to Eat Your Pancreas te fait pleurer", "Ace Ventura te fait rire 😂", "Astronaute, ta musique 🎵", "Née un 22 septembre 🎂", "1m58 de douceur", "Un jour, architecte d’intérieur 🏠", "Parcoursup, tu vas y arriver 🎓", "Un jour, tu sauteras en parachute 🪂", "Mon p’tit ange qui tombe, je te rattrape"];
+const AILES = '<svg viewBox="0 0 200 120"><use href="#aile"/><use href="#aile" transform="translate(200 0) scale(-1 1)"/><ellipse cx="100" cy="26" rx="20" ry="6" fill="none" stroke="#ffb3c7" stroke-width="5"/></svg>';
+function tombe(contenu, gauche, duree, avance, html){
+  const e = document.createElement("span");
+  if (html) e.innerHTML = contenu; else e.textContent = contenu;
+  e.style.left = gauche+"%"; e.style.translate = -gauche+"% 0";
+  e.style.animationDuration = duree+"s"; e.style.animationDelay = -avance+"s";
+  $("pluie").appendChild(e);
+}
+const COLONNES = [2,98,30,75,10,88,55];
+MOTS.forEach((m,i) => tombe(m, COLONNES[i%7], 60, 60*i/MOTS.length));
+for (let i=0;i<9;i++) tombe(AILES, (i*37+15)%100, 26, 26*i/9, true);
 const c = $("ciel"), x = c.getContext("2d");
 let etoiles = [];
 function taille(){
@@ -83,3 +116,4 @@ addEventListener("resize", taille); taille();
 </script>
 </body>
 </html>
+ 
